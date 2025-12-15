@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Tes Kecerdasan Anak</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+.container{
+    width:90%;
+    max-width:600px;
+    background:rgba(0,0,0,0.35);
+    border-radius:16px;
+    padding:25px;
+    box-shadow:0 0 25px rgba(0,255,255,0.3);
+    animation: fadeIn 1s ease;
+}
+h1{text-align:center;color:#00ffff;}
+.question{margin-top:20px;font-size:18px;}
+.options button{
+    width:100%;
+    margin-top:10px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#1abc9c;
+    color:#000;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+.options button:hover{background:#00ffff;}
+.progress{
+    margin-top:20px;
+    height:8px;
+    background:#333;
+    border-radius:5px;
+    overflow:hidden;
+}
+.progress div{
+    height:100%;
+    width:0%;
+    background:#00ffff;
+    transition:.4s;
+}
+.result{display:none;text-align:center;animation:fadeIn 1s ease;}
+.result h2{color:#00ffff;}
+.restart{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    background:#00ffff;
+    font-size:16px;
+    cursor:pointer;
+}
+footer{
+    margin-top:20px;
+    font-size:14px;
+    color:#00ffff;
+    opacity:.8;
+    text-align:center;
+}
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(15px);}
+    to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Tes Kecerdasan Anak</h1>
+
+    <div id="quiz">
+        <div class="question" id="question"></div>
+        <div class="options">
+            <button onclick="answer(2)">Sangat Sesuai</button>
+            <button onclick="answer(1)">Cukup Sesuai</button>
+            <button onclick="answer(0)">Tidak Sesuai</button>
+        </div>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+    </div>
+
+    <div class="result" id="result">
+        <h2>Hasil Tes</h2>
+        <p id="resultText"></p>
+        <button class="restart" onclick="restart()">Ulangi Tes</button>
+    </div>
+</div>
+
+<footer>© Albian Arif 2025</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
